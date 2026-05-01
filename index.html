@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DripKart - Premium Streetwear</title>
+    <!-- Link to our global CSS file -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Fonts for modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Specific styles for the Hero Banner */
+        .hero {
+            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Drip<span>Kart</span></a>
+            
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Shop</a></li>
+                <li><a href="login.html" id="login-link">Login</a></li>
+                <li><a href="admin.html">Admin</a></li>
+            </ul>
+
+            <div class="nav-icons">
+                <a href="cart.html" class="cart-icon">
+                    🛒 Cart
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Elevate Your Style</h1>
+            <p>Discover the latest streetwear trends. Premium quality, modern fits, and styles that speak for themselves.</p>
+            <a href="products.html" class="btn">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="section container">
+        <h2 style="text-align: center; margin-bottom: 3rem;">Featured Drip</h2>
+        
+        <!-- This div will be populated by JavaScript -->
+        <div class="product-grid" id="featured-products">
+            <!-- Products will appear here -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <h2 class="logo">Drip<span>Kart</span></h2>
+            <p>&copy; 2026 DripKart Project. All rights reserved.</p>
+            <p style="font-size: 0.8rem; margin-top: 10px; color: var(--text-light);">Built for College Viva</p>
+        </div>
+    </footer>
+
+    <!-- Load our JavaScript files -->
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    
+    <!-- Script specific to the Home Page to load featured products -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const products = getProducts();
+            const featuredContainer = document.getElementById('featured-products');
+            
+            // Get only the first 4 products for the homepage
+            const featuredProducts = products.slice(0, 4);
+            
+            // Loop through each product and create HTML
+            featuredProducts.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                
+                productCard.innerHTML = `
+                    <a href="product-detail.html?id=${product.id}">
+                        <img src="${product.image}" alt="${product.name}" class="product-img">
+                    </a>
+                    <div class="product-info">
+                        <h3 class="product-title">${product.name}</h3>
+                        <p class="product-price">$${product.price.toFixed(2)}</p>
+                        <button class="btn btn-outline" onclick="addToCart(${product.id})">Add to Cart</button>
+                    </div>
+                `;
+                
+                featuredContainer.appendChild(productCard);
+            });
+        });
+    </script>
+</body>
+</html>

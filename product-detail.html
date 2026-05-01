@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Detail - DripKart</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        .product-detail-container {
+            display: flex;
+            gap: 4rem;
+            margin-top: 2rem;
+        }
+        .product-detail-image {
+            flex: 1;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #eaeaea;
+        }
+        .product-detail-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .product-detail-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-transform: capitalize;
+        }
+        .product-detail-price {
+            font-size: 2rem;
+            color: var(--accent-color);
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+        }
+        .product-detail-desc {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+        @media (max-width: 768px) {
+            .product-detail-container {
+                flex-direction: column;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Drip<span>Kart</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Shop</a></li>
+                <li><a href="login.html" id="login-link">Login</a></li>
+                <li><a href="admin.html">Admin</a></li>
+            </ul>
+            <div class="nav-icons">
+                <a href="cart.html" class="cart-icon">
+                    🛒 Cart <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="section container">
+        <a href="products.html" style="color: var(--text-light); margin-bottom: 2rem; display: inline-block;">&larr; Back to Shop</a>
+        
+        <div id="product-container">
+            <!-- Product details will be loaded here by JavaScript -->
+            <p>Loading product...</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <h2 class="logo">Drip<span>Kart</span></h2>
+            <p>&copy; 2026 DripKart Project. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Get product ID from the URL (e.g., ?id=2)
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+            const container = document.getElementById('product-container');
+
+            if (!productId) {
+                container.innerHTML = '<h2>Product not found</h2><a href="products.html" class="btn">Go to Shop</a>';
+                return;
+            }
+
+            const product = getProductById(productId);
+
+            if (!product) {
+                container.innerHTML = '<h2>Product not found</h2><a href="products.html" class="btn">Go to Shop</a>';
+                return;
+            }
+
+            // Update page title
+            document.title = `${product.name} - DripKart`;
+
+            // Render product HTML
+            container.innerHTML = `
+                <div class="product-detail-container">
+                    <div class="product-detail-image">
+                        <img src="${product.image}" alt="${product.name}">
+                    </div>
+                    <div class="product-detail-info">
+                        <h1 class="product-detail-title">${product.name}</h1>
+                        <p class="product-detail-price">$${product.price.toFixed(2)}</p>
+                        <p class="product-detail-desc">${product.description}</p>
+                        <div class="action-buttons">
+                            <button class="btn" onclick="addToCart(${product.id})">Add to Cart</button>
+                            <a href="cart.html" class="btn btn-outline">Go to Cart</a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+    </script>
+</body>
+</html>
